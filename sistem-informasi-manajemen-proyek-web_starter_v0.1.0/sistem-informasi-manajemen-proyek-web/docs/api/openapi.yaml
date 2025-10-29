@@ -1,0 +1,97 @@
+openapi: 3.0.3
+info:
+  title: SIMP API
+  description: REST API untuk Sistem Informasi Manajemen Proyek berbasis Web
+  version: 1.0.0
+servers:
+  - url: https://api.example.com/v1
+    description: Production
+  - url: http://localhost:8000/api/v1
+    description: Local
+paths:
+  /auth/login:
+    post:
+      summary: Login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string, format: password }
+      responses:
+        '200':
+          description: OK
+  /projects:
+    get:
+      summary: List projects
+      responses: { '200': { description: OK } }
+    post:
+      summary: Create project
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              properties:
+                name: { type: string }
+                description: { type: string }
+      responses: { '201': { description: Created } }
+  /projects/{id}:
+    get:
+      summary: Get project by id
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses: { '200': { description: OK } }
+    patch:
+      summary: Update project
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses: { '200': { description: Updated } }
+    delete:
+      summary: Delete project
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses: { '204': { description: Deleted } }
+  /projects/{id}/issues:
+    get:
+      summary: List issues in a project
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses: { '200': { description: OK } }
+    post:
+      summary: Create issue in a project
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [title, type]
+              properties:
+                title: { type: string }
+                description: { type: string }
+                type: { type: string, enum: [Task, Bug, Story, Epic] }
+      responses: { '201': { description: Created } }
